@@ -71,6 +71,18 @@ Menus, the search palette, the dock toolbar and buttons come from
 - Focus is a 3px outline. Windows a person opens take focus and give it back to
   the dock when closed.
 
+## Algorithms demo
+
+`components/SearchLevels.jsx` shows one binary search as source and as what it
+compiles to, on `/dsa` and in the Algorithms window.
+
+- Rows in `data/search-levels.js` are compiler output. Regenerate them with the
+  tools named in that file; never edit them by hand.
+- The Rust tab runs its own ARM64 bytes through `lib/arm64.js`. The other tabs
+  highlight the same steps by source line.
+- The current step is inverse video, not a tint, so it reads in every palette.
+- It never plays by itself.
+
 ## Motion
 
 Stepped, short transitions on windows. Reduced motion removes them and skips

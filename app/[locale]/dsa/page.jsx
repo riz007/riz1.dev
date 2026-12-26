@@ -1,8 +1,11 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ComplexityChart, AlgorithmsInAI, WhyItStillMatters } from "../../../components/DsaVisuals";
+import {
+  AlgorithmsInAI,
+  ComplexityChart,
+  WhyItStillMatters,
+} from "../../../components/DsaVisuals";
+import SearchLevels from "../../../components/SearchLevels";
 import { pageMetadata } from "../../../lib/seo";
-
-const BASE = "https://riz1.dev";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -21,20 +24,18 @@ export default async function DsaPage({ params }) {
   const t = await getTranslations("dsa");
 
   return (
-    <div className="fade-in">
+    <div className="fade-in dsa-page">
       <h1 className="section-h">{t("title")}</h1>
       <p className="section-lead">{t("lead")}</p>
 
+      <SearchLevels />
       <ComplexityChart />
-      <WhyItStillMatters />
       <AlgorithmsInAI />
+      <WhyItStillMatters />
 
-      <div className="dsa-body" style={{ marginTop: "40px" }}>
-        {[t("body1"), t("body2"), t("body3")].map((body, i) => (
-          <div className="dsa-item" key={i}>
-            <span className="dsa-num">{String(i + 1).padStart(2, "0")}</span>
-            <p className="dsa-text">{body}</p>
-          </div>
+      <div className="dsa-viz-block dsa-body">
+        {["body1", "body2", "body3"].map((key) => (
+          <p key={key}>{t(key)}</p>
         ))}
       </div>
     </div>

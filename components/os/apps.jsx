@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SearchLevels from "../SearchLevels";
 
 /* Window registry — order defines the dock. Terminal is rendered specially. */
 export const APPS = [
@@ -11,7 +12,7 @@ export const APPS = [
   { id: "skills",       title: "stack.json",       w: 440, h: 340 },
   { id: "capabilities", title: "capabilities",     w: 480, h: 400 },
   { id: "blog",         title: "writing",          w: 540, h: 470 },
-  { id: "dsa",          title: "algorithms",       w: 640, h: 540 },
+  { id: "dsa",          title: "algorithms",       w: 760, h: 700 },
   { id: "links",        title: "links",            w: 500, h: 420 },
   { id: "contact",      title: "contact",          w: 430, h: 380 },
 ];
@@ -114,11 +115,6 @@ function About({ identity, onOpen }) {
   );
 }
 
-const LANG_DOT = {
-  TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572A5",
-  Shell: "#89e051", Vue: "#41b883", Nuxt: "#00dc82", React: "#61dafb",
-};
-
 function Projects({ projects, github }) {
   const featured = projects.filter((p) => p.featured);
   const more = projects.filter((p) => !p.featured);
@@ -131,11 +127,7 @@ function Projects({ projects, github }) {
           <div className="proj-top">
             <span className="proj-name">{p.name}</span>
             <span className="proj-meta">
-              {p.stack[0] && (
-                <span className="proj-lang">
-                  <i style={{ background: LANG_DOT[p.stack[0]] || "var(--violet)" }} />{p.stack[0]}
-                </span>
-              )}
+              <span>{p.stack.join(", ")}</span>
               {p.stars > 0 && <span className="proj-stars">★ {p.stars}</span>}
               <span aria-hidden="true">↗</span>
             </span>
@@ -232,21 +224,10 @@ function BlogList({ posts, onReadPost }) {
 
 function Dsa({ l }) {
   return (
-    <article className="reader">
-      <header className="reader-head">
-        <div className="os-eyebrow">long-form essay</div>
-        <h2 className="reader-title">{l.dsaTitle}</h2>
-        <p className="reader-desc">{l.dsaLead}</p>
-      </header>
-      <div className="os-prose">
-        {l.dsaBodies.map((b, i) => <p key={i}>{b}</p>)}
-      </div>
-      <footer className="reader-foot">
-        <a className="os-link" href={l.dsaBase} target="_blank" rel="noreferrer">
-          permalink — riz1.dev{l.dsaBase} ↗
-        </a>
-      </footer>
-    </article>
+    <>
+      <SearchLevels />
+      <p className="levels-more"><a className="os-link" href={l.dsaBase}>{l.dsaTitle}</a></p>
+    </>
   );
 }
 

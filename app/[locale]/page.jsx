@@ -1,10 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Desktop from "../../components/os/Desktop";
+import { identityFor } from "../../data/identity";
+import links from "../../data/links.json";
 import { capabilityCards, experience, skills } from "../../data/profile";
 import { projects } from "../../data/projects";
 import { getPostsIndex } from "../../lib/posts";
-import links from "../../data/links.json";
-import Desktop from "../../components/os/Desktop";
-import { identityFor } from "../../data/identity";
 import { pageMetadata } from "../../lib/seo";
 
 const BASE = "https://riz1.dev";
@@ -13,10 +13,13 @@ const BASE = "https://riz1.dev";
    Falls back silently to the curated static data when offline/rate-limited. */
 async function getLiveProjects() {
   try {
-    const res = await fetch("https://api.github.com/users/riz007/repos?per_page=100", {
-      next: { revalidate: 3600 },
-      headers: { Accept: "application/vnd.github+json" },
-    });
+    const res = await fetch(
+      "https://api.github.com/users/riz007/repos?per_page=100",
+      {
+        next: { revalidate: 3600 },
+        headers: { Accept: "application/vnd.github+json" },
+      },
+    );
     if (!res.ok) return projects;
     const repos = await res.json();
     if (!Array.isArray(repos)) return projects;
@@ -24,7 +27,11 @@ async function getLiveProjects() {
     return projects.map((p) => {
       const live = byName.get(p.repo);
       return live
-        ? { ...p, stars: live.stargazers_count ?? p.stars, description: p.description || live.description }
+        ? {
+            ...p,
+            stars: live.stargazers_count ?? p.stars,
+            description: p.description || live.description,
+          }
         : p;
     });
   } catch {
@@ -38,11 +45,12 @@ async function getContributions() {
   try {
     const res = await fetch(
       "https://github-contributions-api.jogruber.de/v4/riz007?y=last",
-      { next: { revalidate: 21600 } }
+      { next: { revalidate: 21600 } },
     );
     if (!res.ok) return null;
     const json = await res.json();
-    if (!Array.isArray(json?.contributions) || json.contributions.length === 0) return null;
+    if (!Array.isArray(json?.contributions) || json.contributions.length === 0)
+      return null;
     return json.contributions.map((c) => c.level ?? 0);
   } catch {
     return null;
@@ -54,7 +62,10 @@ export async function generateMetadata({ params }) {
   return pageMetadata({
     locale,
     path: "",
-    title: { absolute: "Rizwanul Islam Rudra — Senior Software Engineer & Technical Lead" },
+    title: {
+      absolute:
+        "Rizwanul Islam Rudra — Senior Software Engineer & Technical Lead",
+    },
     description:
       "Senior software engineer and technical lead in Bangkok. 10+ years in software engineering, system design, agentic AI systems and team leadership.",
     type: "profile",
@@ -115,7 +126,11 @@ const siteSchema = {
 };
 
 const SOCIALS = [
-  { label: "Email", url: "mailto:rizwanulrudra@gmail.com", display: "rizwanulrudra@gmail.com" },
+  {
+    label: "Email",
+    url: "mailto:rizwanulrudra@gmail.com",
+    display: "rizwanulrudra@gmail.com",
+  },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/rizwanulrudra/" },
   { label: "GitHub", url: "https://github.com/riz007" },
   { label: "Dev.to", url: "https://dev.to/riz007" },
@@ -150,8 +165,6 @@ export default async function HomePage({ params }) {
       dsaBase: `/${locale}/dsa`,
       blogEmpty: "No posts yet — check back soon.",
       dsaTitle: td("title"),
-      dsaLead: td("lead"),
-      dsaBodies: [td("body1"), td("body2"), td("body3")],
     },
   };
 
@@ -159,7 +172,9 @@ export default async function HomePage({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, siteSchema]) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([personSchema, siteSchema]),
+        }}
       />
       <Desktop locale={locale} data={data} />
     </>

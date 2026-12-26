@@ -1,12 +1,19 @@
 {
-  "version": 2,
   "skills": {
+    "deslop-ui": {
+      "commit": "bccaa78faec6bbc4ea8eb2b726323bed6b570739",
+      "computedHash": "6553325893c3019e49206d2d343ff8c6398cae132b87bef7fc6e7b3dc0a76583",
+      "skillPath": "skills/deslop-ui/SKILL.md",
+      "source": "gwevans/skills",
+      "sourceType": "github"
+    },
     "ui-sdk": {
-      "source": "vercel-labs/ui",
       "commit": "71c1a4d6965e4cc0503fdd3e605508a92cbab5ae",
-      "sourceType": "github",
+      "computedHash": "780dfb7ccc0917df009a10faee5dc13118d67b168d90b5befba9b86340688587",
       "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
-      "computedHash": "780dfb7ccc0917df009a10faee5dc13118d67b168d90b5befba9b86340688587"
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
