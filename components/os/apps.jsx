@@ -232,20 +232,24 @@ function Dsa({ l }) {
 }
 
 function Links({ links }) {
-  return (
-    <div className="oslist">
-      {links.map((lk) => (
-        <a className="oslist-row" href={lk.url} target="_blank" rel="noreferrer" key={lk.url}>
-          <div className="oslist-top">
-            <span className="oslist-t">{lk.title}</span>
-            <span className="oslist-date" aria-hidden="true">↗</span>
-          </div>
-          {lk.description && <div className="oslist-d">{lk.description}</div>}
-          <div className="oslist-url">{lk.url.replace(/^https?:\/\//, "")}</div>
-        </a>
-      ))}
-    </div>
-  );
+  const groups = [...new Set(links.map((lk) => lk.group))];
+  return groups.map((group) => (
+    <section className="oslist-group" key={group}>
+      <h2 className="oslist-h">{group}</h2>
+      <div className="oslist">
+        {links.filter((lk) => lk.group === group).map((lk) => (
+          <a className="oslist-row" href={lk.url} target="_blank" rel="noreferrer" key={lk.url}>
+            <div className="oslist-top">
+              <span className="oslist-t">{lk.title}</span>
+              <span className="oslist-date" aria-hidden="true">↗</span>
+            </div>
+            <div className="oslist-d">{lk.description}</div>
+            <div className="oslist-url">{lk.url.replace(/^https:\/\/(www\.)?|\/$/g, "")}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ));
 }
 
 function Contact({ socials }) {

@@ -1,72 +1,98 @@
 [
   {
-    "title": "Anthropic Claude Docs",
-    "url": "https://docs.anthropic.com",
-    "description": "Official API reference and guides for building with Claude models, tool use, and agentic systems."
+    "group": "AI and agents",
+    "title": "Claude Platform Docs",
+    "url": "https://platform.claude.com/docs/en/home",
+    "description": "Guides and API reference for building with Claude models, tool use and agents."
   },
   {
-    "title": "OpenAI Platform Docs",
-    "url": "https://platform.openai.com/docs",
-    "description": "Complete reference for GPT models, Codex, Assistants API, structured outputs, and tool calling."
+    "group": "AI and agents",
+    "title": "OpenAI API Docs",
+    "url": "https://developers.openai.com/api/docs",
+    "description": "Guides and API reference for OpenAI models, the Responses API, structured outputs and tool calling."
   },
   {
-    "title": "LangChain Documentation",
-    "url": "https://python.langchain.com/docs/introduction/",
-    "description": "Framework for building LLM-powered chains, agents, memory, and retrieval-augmented applications."
+    "group": "AI and agents",
+    "title": "Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/",
+    "description": "The open standard for connecting AI applications to tools and data."
   },
   {
+    "group": "AI and agents",
+    "title": "LangChain Docs",
+    "url": "https://docs.langchain.com/oss/python/langchain/overview",
+    "description": "Framework for building agents from a model, tools, prompts and middleware."
+  },
+  {
+    "group": "AI and agents",
     "title": "Hugging Face Docs",
     "url": "https://huggingface.co/docs",
     "description": "Hub, Transformers library, and ecosystem docs for open-source AI models, datasets, and spaces."
   },
   {
-    "title": "Papers With Code",
-    "url": "https://paperswithcode.com/",
-    "description": "Machine learning research papers with linked open-source implementations and benchmark results."
+    "group": "AI and agents",
+    "title": "Trending Papers",
+    "url": "https://huggingface.co/papers/trending",
+    "description": "Trending AI research papers on Hugging Face. Papers With Code now redirects here."
   },
   {
+    "group": "Architecture and engineering",
     "title": "The Pragmatic Engineer",
     "url": "https://newsletter.pragmaticengineer.com/",
     "description": "Gergely Orosz's newsletter on software engineering, engineering leadership, and the industry at large."
   },
   {
+    "group": "Architecture and engineering",
     "title": "System Design Primer",
     "url": "https://github.com/donnemartin/system-design-primer",
     "description": "Open-source guide to designing large-scale distributed systems with examples and interview prep."
   },
   {
+    "group": "Architecture and engineering",
     "title": "Designing Data-Intensive Applications",
     "url": "https://dataintensive.net/",
     "description": "Martin Kleppmann's authoritative book on the engineering principles behind distributed data systems."
   },
   {
+    "group": "Architecture and engineering",
     "title": "Architecture Patterns with Python",
     "url": "https://www.cosmicpython.com/",
     "description": "Free book on DDD, event-driven architecture, and ports & adapters patterns with practical Python examples."
   },
   {
+    "group": "Web and tools",
     "title": "MDN Web Docs",
     "url": "https://developer.mozilla.org/",
     "description": "The definitive reference for web standards, HTML, CSS, JavaScript APIs, and browser compatibility."
   },
   {
+    "group": "Web and tools",
+    "title": "React Docs",
+    "url": "https://react.dev/",
+    "description": "Official React guides and API reference, with interactive examples."
+  },
+  {
+    "group": "Web and tools",
+    "title": "ARIA Authoring Practices Guide",
+    "url": "https://www.w3.org/WAI/ARIA/apg/",
+    "description": "W3C patterns for building accessible widgets, including the keyboard behaviour each one needs."
+  },
+  {
+    "group": "Web and tools",
+    "title": "Compiler Explorer",
+    "url": "https://godbolt.org/",
+    "description": "See the assembly your C++, Rust or Go compiles to, line by line, in the browser."
+  },
+  {
+    "group": "Learning and practice",
     "title": "A Tour of Go",
     "url": "https://go.dev/tour/welcome/1",
     "description": "Interactive, in-browser introduction to Go's syntax, concurrency primitives, and standard library."
   },
   {
-    "title": "freeCodeCamp",
-    "url": "https://www.freecodecamp.org/",
-    "description": "Free, project-based curriculum covering web development, data science, machine learning, and algorithms."
-  },
-  {
+    "group": "Learning and practice",
     "title": "LeetCode",
     "url": "https://leetcode.com/",
-    "description": "Coding challenges for algorithms, data structures, and system design — widely used for technical interviews."
-  },
-  {
-    "title": "The Odin Project",
-    "url": "https://www.theodinproject.com/",
-    "description": "Full-stack web development curriculum built with projects, from absolute beginner to job-ready."
+    "description": "Coding challenges for algorithms, data structures and system design, widely used for technical interviews."
   }
 ]

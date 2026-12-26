@@ -797,6 +797,14 @@
   color: var(--ink-2);
 }
 
+.oslist-group + .oslist-group {
+  margin-top: var(--space-md);
+}
+.oslist-h {
+  font-family: var(--pixel);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
 .oslist {
   display: flex;
   flex-direction: column;

@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import links from "../../../data/links.json";
 import { pageMetadata } from "../../../lib/seo";
 
-const BASE = "https://riz1.dev";
+const groups = [...new Set(links.map((link) => link.group))];
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -25,24 +25,21 @@ export default async function LinksPage({ params }) {
       <h1 className="section-h">{t("title")}</h1>
       <p className="section-lead">{t("subtitle")}</p>
 
-      <div className="links-grid">
-        {links.map((link) => (
-          <a
-            className="link-card"
-            href={link.url}
-            key={link.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="link-card-arrow" aria-hidden="true">↗</span>
-            <p className="link-card-title">{link.title}</p>
-            {link.description && (
-              <p className="link-card-desc">{link.description}</p>
-            )}
-            <p className="link-card-url">{link.url}</p>
-          </a>
-        ))}
-      </div>
+      {groups.map((group) => (
+        <section className="links-group" key={group}>
+          <h2 className="links-h">{group}</h2>
+          <div className="links-grid">
+            {links.filter((link) => link.group === group).map((link) => (
+              <a className="link-card" href={link.url} key={link.url} target="_blank" rel="noreferrer">
+                <span className="link-card-arrow" aria-hidden="true">↗</span>
+                <p className="link-card-title">{link.title}</p>
+                <p className="link-card-desc">{link.description}</p>
+                <p className="link-card-url">{link.url.replace(/^https:\/\/(www\.)?|\/$/g, "")}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
