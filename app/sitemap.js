@@ -44,5 +44,9 @@ export default async function sitemap() {
     priority: 0.5,
   }));
 
-  return [...statics, ...articles, ...topics];
+  const policies = [
+    { url: `${BASE}/en/tuktuk-rush/privacy`, changeFrequency: "yearly", priority: 0.2 },
+  ];
+
+  return [...statics, ...articles, ...topics, ...policies];
 }
